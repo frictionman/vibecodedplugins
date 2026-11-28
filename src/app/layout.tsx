@@ -10,7 +10,7 @@ const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "vibecoded plugins: free VST3, AU & CLAP plugins", template: "%s · vibecoded plugins" },
-  description: "Upload and discover free, vibe coded audio plugins for your DAW. VST3, AU and CLAP.",
+  description: "Upload and discover free AI-built audio plugins for your DAW. VST3, AU and CLAP.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </Link>
               , so scan downloads before you use them.
             </p>
-            <p className="shrink-0">Made with good vibes ✦</p>
+            <p className="shrink-0">© 2026 vibecoded.plugins</p>
           </div>
         </footer>
       </body>

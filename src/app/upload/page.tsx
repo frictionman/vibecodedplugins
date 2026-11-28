@@ -7,7 +7,7 @@ export default function UploadPage() {
     <div className="pt-8 pb-10">
       <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Share a plugin</h1>
       <p className="mt-2 mb-8 max-w-xl text-muted">
-        Built something fun with AI? Zip it up, add a few details, and it&apos;s free for everyone. No account needed.
+        Upload your plugin as a .zip, add a few details, and it will be free for everyone to download. No account needed.
       </p>
       <UploadForm />
     </div>

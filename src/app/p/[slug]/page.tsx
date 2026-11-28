@@ -64,14 +64,14 @@ async function Detail({ params }: { params: PageProps<"/p/[slug]">["params"] }) 
           <p className="mt-2 text-muted">{p.tagline}</p>
           <p className="mt-3 text-sm">
             by <span className="font-semibold">{p.author}</span>
-            {p.builtWith && <span className="text-muted"> · vibe coded with {p.builtWith}</span>}
+            {p.builtWith && <span className="text-muted"> · built with {p.builtWith}</span>}
           </p>
 
           <a href={`/api/plugins/${p.slug}/download`} className="btn btn-primary mt-5 w-full text-lg" download>
             ↓ Download free <span className="font-normal opacity-70">({formatBytes(p.fileSize)})</span>
           </a>
           <p className="mt-3 rounded-2xl bg-cream px-3 py-2 text-xs leading-relaxed text-muted">
-            ⚠︎ Community upload, not reviewed. Scan it with antivirus and only run plugins from makers you trust.{" "}
+            Community upload, not reviewed. Scan it with antivirus and only run plugins from makers you trust.{" "}
             <Link href="/guidelines" className="font-semibold text-ink underline">
               Safety tips
             </Link>
@@ -115,11 +115,11 @@ async function Detail({ params }: { params: PageProps<"/p/[slug]">["params"] }) 
 
         <details className="card group p-5 text-sm">
           <summary className="cursor-pointer list-none font-semibold">
-            <span className="mr-1 inline-block transition-transform group-open:rotate-90">▸</span> What&apos;s in the zip
+            <span className="mr-1 inline-block transition-transform group-open:rotate-90">▸</span> Package contents
           </summary>
           <ul className="mt-3 space-y-1 font-mono text-xs">
             {p.bundles.map((b) => (
-              <li key={b}>📦 {b}</li>
+              <li key={b}>{b}</li>
             ))}
           </ul>
           <p className="mt-4 mb-1 text-xs text-muted">SHA-256 (to verify your download)</p>

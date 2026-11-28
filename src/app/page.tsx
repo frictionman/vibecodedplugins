@@ -14,10 +14,10 @@ export default function Home({ searchParams }: PageProps<"/">) {
         <h1 className="font-display text-[2.6rem] leading-[0.95] font-extrabold tracking-tight sm:text-7xl">
           Free plugins,
           <br />
-          made on a{" "}
+          built with{" "}
           <span className="whitespace-nowrap">
           <span className="relative inline-block">
-            <span className="relative z-10">vibe</span>
+            <span className="relative z-10">AI</span>
             <svg viewBox="0 0 120 20" className="absolute -bottom-1 left-0 z-0 w-full" aria-hidden preserveAspectRatio="none">
               <path d="M2 12 Q 15 2, 30 12 T 60 12 T 90 12 T 118 12" fill="none" stroke="var(--pink)" strokeWidth="6" strokeLinecap="round" />
             </svg>
@@ -25,8 +25,8 @@ export default function Home({ searchParams }: PageProps<"/">) {
           .</span>
         </h1>
         <p className="mt-5 max-w-xl text-lg text-muted">
-          Synths, effects and oddities that people built with AI and a good idea. Download them for your DAW, or share
-          your own.
+          Synths, effects and utilities made by independent creators using AI tools. Download them for your DAW, or
+          share your own.
         </p>
         <Suspense fallback={<p className="mt-4 h-5" />}>
           <Stats />
@@ -82,7 +82,7 @@ async function Browse({ searchParams }: { searchParams: PageProps<"/">["searchPa
         <input
           name="q"
           defaultValue={f.q}
-          placeholder="Search for a reverb, a weird synth, a tag…"
+          placeholder="Search plugins, tags or creators"
           className="field !rounded-full !border-ink !py-4 !pl-12 !pr-32 text-lg shadow-[4px_4px_0_var(--ink)]"
           aria-label="Search plugins"
         />
@@ -168,14 +168,11 @@ function FilterRow({
 function Empty({ filtered }: { filtered: boolean }) {
   return (
     <div className="card flex flex-col items-center gap-3 border-dashed px-6 py-16 text-center">
-      <div className="text-5xl" aria-hidden>
-        🎛️
-      </div>
       <h2 className="font-display text-2xl font-bold">
-        {filtered ? "Nothing matches that vibe" : "The rack is empty"}
+        {filtered ? "No plugins match your filters" : "No plugins yet"}
       </h2>
       <p className="max-w-sm text-muted">
-        {filtered ? "Try fewer filters or a different search." : "Be the first to share a plugin you built."}
+        {filtered ? "Try fewer filters or a different search." : "Be the first to share a plugin."}
       </p>
       <Link href={filtered ? "/" : "/upload"} className="btn btn-primary mt-2">
         {filtered ? "Clear filters" : "Upload a plugin"}

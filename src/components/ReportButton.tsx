@@ -21,7 +21,7 @@ export function ReportButton({ slug }: { slug: string }) {
   if (!open) {
     return (
       <button onClick={() => setOpen(true)} className="px-2 text-sm font-semibold text-muted underline-offset-2 hover:text-ink hover:underline">
-        ⚑ Report this plugin
+        Report this plugin
       </button>
     );
   }

@@ -43,11 +43,11 @@ export function UploadForm() {
       if (xhr.status >= 200 && xhr.status < 300 && data.slug) {
         setResult(data as Result);
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else setError(data.error ?? "Upload failed. Try again?");
+      } else setError(data.error ?? "Upload failed. Please try again.");
     };
     xhr.onerror = () => {
       setProgress(null);
-      setError("Network hiccup. Try again?");
+      setError("Network error. Please try again.");
     };
     setProgress(0);
     xhr.send(fd);
@@ -57,14 +57,13 @@ export function UploadForm() {
     const manageUrl = `${window.location.origin}/p/${result.slug}/manage#${result.manageToken}`;
     return (
       <div className="card pop-in mx-auto max-w-xl p-8 text-center shadow-[6px_6px_0_var(--ink)]">
-        <div className="text-6xl" aria-hidden>🎉</div>
-        <h2 className="mt-3 font-display text-3xl font-extrabold">It&apos;s live!</h2>
+        <h2 className="font-display text-3xl font-extrabold">Your plugin is published</h2>
         <p className="mt-2 text-muted">
-          We found {result.formats.join(", ")} inside your zip. Thanks for sharing.
+          We found {result.formats.join(", ")} inside your zip. It&apos;s now listed on the site.
         </p>
         <Link href={`/p/${result.slug}`} className="btn btn-primary mt-6">See your plugin →</Link>
         <div className="mt-8 rounded-2xl border-2 border-dashed border-pink p-4 text-left">
-          <p className="text-sm font-bold">🔑 Save your secret manage link</p>
+          <p className="text-sm font-bold">Save your private manage link</p>
           <p className="mb-3 text-xs text-muted">It&apos;s the only way to delete this plugin later. We can&apos;t show it again.</p>
           <CopyText text={manageUrl} />
         </div>
@@ -98,7 +97,9 @@ export function UploadForm() {
           onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && fileInput.current?.click()}
         >
           <input ref={fileInput} type="file" accept=".zip,application/zip" hidden onChange={(e) => pickFile(e.target.files?.[0])} />
-          <div className="text-5xl" aria-hidden>{file ? "📦" : "🎛️"}</div>
+          <svg viewBox="0 0 24 24" className="h-10 w-10" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {file ? <path d="M20 6 9 17l-5-5" /> : <><path d="M12 16V4" /><path d="m6 10 6-6 6 6" /><path d="M4 20h16" /></>}
+          </svg>
           {file ? (
             <>
               <p className="font-display text-xl font-bold break-all">{file.name}</p>
@@ -116,7 +117,7 @@ export function UploadForm() {
         </div>
 
         <div>
-          <span className="label">Screenshot <span className="font-normal text-muted">(optional, makes it pop)</span></span>
+          <span className="label">Screenshot <span className="font-normal text-muted">(optional)</span></span>
           <label className="card flex aspect-[22/13] cursor-pointer items-center justify-center overflow-hidden border-dashed text-sm text-muted hover:bg-white/60">
             {shot ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -142,10 +143,10 @@ export function UploadForm() {
       {/* right: details */}
       <div className="card space-y-5 p-6 sm:p-8">
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Plugin name" name="name" placeholder="Wobble Box" max={60} required />
-          <Field label="Your name or handle" name="author" placeholder="@beatwizard" max={60} required />
+          <Field label="Plugin name" name="name" placeholder="Tape Saturator" max={60} required />
+          <Field label="Your name or handle" name="author" placeholder="Name or handle" max={60} required />
         </div>
-        <Field label="Tagline" name="tagline" placeholder="A wonky tape-wobble effect that makes everything sound like 1994" max={120} required />
+        <Field label="Tagline" name="tagline" placeholder="Warm analog tape saturation with wow and flutter" max={120} required />
         <div>
           <label className="label" htmlFor="description">Description</label>
           <textarea id="description" name="description" required maxLength={5000} rows={5} className="field" placeholder="What does it do? How do you use it? Any quirks or known bugs?" />
@@ -158,7 +159,7 @@ export function UploadForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Tags" name="tags" placeholder="lofi, tape, saturation" max={200} hint="comma separated" />
           <Field label="Version" name="version" placeholder="1.0.0" max={20} />
-          <Field label="Vibe coded with" name="builtWith" placeholder="Claude, Cursor, JUCE…" max={60} hint="optional" />
+          <Field label="Built with" name="builtWith" placeholder="Claude, Cursor, JUCE…" max={60} hint="optional" />
           <Field label="Source code link" name="sourceUrl" placeholder="https://github.com/…" max={300} type="url" hint="optional" />
         </div>
 
@@ -166,7 +167,7 @@ export function UploadForm() {
           <input type="checkbox" name="agree" value="yes" required className="mt-0.5 h-4 w-4 accent-pink" />
           <span>
             I made this plugin (or have the right to share it), it&apos;s free, and it contains no malware, adware or
-            anything sneaky. I&apos;ve read the <Link href="/guidelines" target="_blank" className="font-semibold underline">guidelines</Link>.
+            hidden behavior. I&apos;ve read the <Link href="/guidelines" target="_blank" className="font-semibold underline">guidelines</Link>.
           </span>
         </label>
 
@@ -175,7 +176,7 @@ export function UploadForm() {
         <button disabled={busy} className="btn btn-pink relative w-full overflow-hidden text-lg">
           {busy && <span className="absolute inset-y-0 left-0 bg-ink/20 transition-all" style={{ width: `${Math.round(progress * 100)}%` }} />}
           <span className="relative">
-            {busy ? (progress < 1 ? `Uploading… ${Math.round(progress * 100)}%` : "Checking your zip…") : "Share it with the world ✦"}
+            {busy ? (progress < 1 ? `Uploading… ${Math.round(progress * 100)}%` : "Verifying package…") : "Publish plugin"}
           </span>
         </button>
       </div>

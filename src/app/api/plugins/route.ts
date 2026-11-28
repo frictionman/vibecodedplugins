@@ -22,7 +22,7 @@ function list(fd: FormData, key: string, allowed?: readonly string[]) {
 
 export async function POST(req: Request) {
   if (!rateLimit(`upload:${clientIp(req)}`, 5, 60 * 60 * 1000)) {
-    return bad("Whoa, slow down! You can upload 5 plugins per hour.", 429);
+    return bad("Upload limit reached. You can upload 5 plugins per hour.", 429);
   }
   const len = Number(req.headers.get("content-length") ?? 0);
   if (len > MAX_PLUGIN_BYTES + MAX_IMAGE_BYTES + 1024 * 1024) return bad("That upload is too big.", 413);
